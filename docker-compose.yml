@@ -1,7 +1,7 @@
 services:
   agentic-crag:
     build: .
-    image: charlie125/agentic-crag:1.2
+    image: charlie125/agentic-crag:1.3
     ports:
       - "15076:15076"
     env_file:
