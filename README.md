@@ -148,7 +148,11 @@ source .venv/bin/activate    # On Windows: .venv\Scripts\activate
 
 # Install dependencies
 pip install -r requirements.txt
+
+# Create a .env file with a Django secret key (read by Django and by Docker Compose)
+python3 -c "import secrets; print('DJANGO_SECRET_KEY=' + secrets.token_urlsafe(50))" > .env
 ```
+The `.env` file is ignored by git and excluded from the Docker image. The app will not start without `DJANGO_SECRET_KEY`.
 
 ### 3. Running the Django Web Application
 ```bash
@@ -165,6 +169,8 @@ Visit `http://127.0.0.1:8000/` in your browser. You can test different architect
 
 ### 4. Running with Docker (Containerized Setup)
 If you prefer not to manage local Python environments, you can run the entire application using Docker Compose. This spins up two containers — the Django app (`agentic-crag`) and a dedicated `ollama` service — and handles all Python dependencies for you.
+
+Create the `.env` file from step 2 first; Compose passes it to the app container.
 
 ```bash
 # Build the image and start both containers in the background
